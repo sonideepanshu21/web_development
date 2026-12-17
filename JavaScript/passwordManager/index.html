@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#f4f6f2">
+	<title>Password Manager</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="style.css">
+	<script src="script.js" defer></script>
+</head>
+<body>
+	<div class="app-shell">
+		<header class="topbar">
+			<a class="brand" href="#top" aria-label="Keykeeper home">
+				<span class="brand-mark" aria-hidden="true">K</span>
+				<span>keykeeper<span class="brand-period">.</span></span>
+			</a>
+			<div class="local-badge"><span aria-hidden="true"></span> Saved on this device</div>
+		</header>
+
+		<main id="top" class="workspace">
+			<section class="page-heading" aria-labelledby="page-title">
+				<div>
+					<p class="eyebrow">YOUR PRIVATE SPACE</p>
+					<h1 id="page-title">Password manager</h1>
+					<p class="heading-copy">All your logins, in one tidy place.</p>
+				</div>
+				<div class="vault-count" aria-live="polite">
+					<span id="entry-count">0</span>
+					<span id="entry-label">saved logins</span>
+				</div>
+			</section>
+
+			<div class="content-grid">
+				<section class="form-panel" aria-labelledby="form-title">
+					<div class="section-heading">
+						<div class="section-icon add-icon" aria-hidden="true">+</div>
+						<div>
+							<h2 id="form-title">Add a password</h2>
+							<p>Keep a login handy for next time.</p>
+						</div>
+					</div>
+
+					<form id="credential-form" autocomplete="off">
+						<label for="website-name">Website name</label>
+						<input id="website-name" name="websiteName" type="text" placeholder="e.g. GitHub" maxlength="80" required>
+
+						<label for="website-url">Website URL</label>
+						<input id="website-url" name="websiteUrl" type="url" placeholder="https://github.com" maxlength="2048" required>
+
+						<label for="username">Username or email</label>
+						<input id="username" name="username" type="text" placeholder="name@example.com" maxlength="254" required>
+
+						<label for="password">Password</label>
+						<div class="password-input-wrap">
+							<input id="password" name="password" type="password" placeholder="Enter password" maxlength="256" required>
+							<button id="form-password-toggle" class="inline-toggle" type="button" aria-label="Show password" aria-pressed="false">Show</button>
+						</div>
+
+						<p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+						<div class="form-actions">
+							<button id="submit-button" class="primary-button" type="submit">Add password</button>
+							<button id="cancel-edit" class="quiet-button" type="button" hidden>Cancel</button>
+						</div>
+					</form>
+				</section>
+
+				<section class="vault-panel" aria-labelledby="vault-title">
+					<div class="vault-heading">
+						<div>
+							<p class="eyebrow">YOUR COLLECTION</p>
+							<h2 id="vault-title">Saved passwords</h2>
+						</div>
+						<span id="result-count" class="result-count">0 entries</span>
+					</div>
+
+					<label class="search-box" for="search-input">
+						<span class="search-icon" aria-hidden="true">⌕</span>
+						<input id="search-input" type="search" placeholder="Search websites..." autocomplete="off">
+						<kbd>/</kbd>
+					</label>
+
+					<div class="list-labels" aria-hidden="true">
+						<span>WEBSITE</span>
+						<span>LOGIN DETAILS</span>
+						<span>ACTIONS</span>
+					</div>
+					<div id="credential-list" class="credential-list" aria-live="polite"></div>
+					<div id="empty-state" class="empty-state">
+						<div class="empty-art" aria-hidden="true"><span>•••</span><i></i></div>
+						<h3>Your vault is ready</h3>
+						<p>Add your first login using the form. It will show up here.</p>
+					</div>
+					<p id="storage-warning" class="storage-warning" role="status" hidden></p>
+				</section>
+			</div>
+
+			<!-- <footer class="safety-note">
+				<span class="safety-symbol" aria-hidden="true">i</span>
+				 <p><strong>Learning project:</strong> passwords are stored in this browser without encryption. Do not use real or sensitive credentials.</p>
+			</footer> -->
+		</main> 
+	</div>
+</body>
+</html>
