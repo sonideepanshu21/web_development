@@ -1,4 +1,4 @@
-import Login from "./login.jsx";
+import Login from "./pages/login.jsx";
 
 const App = () => {
   return <Login />;
